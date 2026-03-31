@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Галерея / Слайдшоу</title>
+</head>
+<body>
+
+<h2>Галерея</h2>
+
+<!-- Контейнер для головного фото та доданих -->
+<div id="gallery">
+    <img id="currentPhoto" src="qq.jpg" width="200">
+</div>
+
+<br>
+
+<!-- Кнопки для керування -->
+<button onclick="showNextPhoto()">Наступне</button>
+<button onclick="addNextPhoto()">Додати фото</button>
+
+<script>
+// Масив із назвами файлів
+let images = ["qq.jpg", "ss.jpg", "gg.jpg"];
+let currentPhotoIndex = 0;  // індекс поточного фото
+let totalPhotos = images.length;
+
+// Функція для зміни головного фото
+function showNextPhoto() {
+    currentPhotoIndex++;
+    if (currentPhotoIndex >= totalPhotos) {
+        currentPhotoIndex = 0;
+    }
+    document.getElementById("currentPhoto").src = images[currentPhotoIndex];
+
+    // Виводимо номер фото в консоль (завдання 2)
+    console.log("Номер фото: " + (currentPhotoIndex + 1));
+}
+
+// Функція для додавання нового фото під головним
+function addNextPhoto() {
+    currentPhotoIndex++;
+    if (currentPhotoIndex >= totalPhotos) {
+        currentPhotoIndex = 0;
+    }
+
+    let newImage = document.createElement("img");
+    newImage.src = images[currentPhotoIndex];
+    newImage.width = 200;
+
+    document.getElementById("gallery").appendChild(newImage);
+
+    // Виводимо номер фото в консоль
+    console.log("Додано фото номер: " + (currentPhotoIndex + 1));
+}
+</script>
+
+</body>
+</html>
